@@ -57,7 +57,6 @@
             z-index: -1;
             opacity: 0.5;
         }
-        /* Modal Style */
         #gallery-modal {
             display: none;
             position: fixed;
@@ -67,12 +66,26 @@
             backdrop-filter: blur(15px);
             overflow-y: auto;
         }
+        .day-container {
+            margin-bottom: 2.5rem;
+        }
+        .day-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #22d3ee;
+            margin-bottom: 0.75rem;
+            display: block;
+            border-left: 3px solid #f472b6;
+            padding-left: 10px;
+        }
         .poster-img {
             display: block;
             width: 100%;
             border-radius: 1rem;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 1.5rem;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
         }
     </style>
@@ -82,7 +95,6 @@
     <!-- Logo Section -->
     <div class="mb-10 text-center animate-float">
         <div class="w-44 h-44 mx-auto logo-placeholder rounded-full flex items-center justify-center mb-6 shadow-2xl border-4 border-black overflow-hidden">
-            <!-- logo.png dosyası -->
             <img src="logo.png" alt="Atlas Band" class="w-full h-full object-contain z-10" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="hidden absolute inset-0 flex items-center justify-center bg-gray-900 text-center p-4">
                 <span class="text-white font-bold text-xl tracking-widest leading-none text-center uppercase">ATLAS<br><span class="text-cyan-400 text-sm">BAND</span></span>
@@ -94,7 +106,7 @@
         <div class="h-1.5 w-24 bg-gradient-to-r from-cyan-500 via-purple-500 to-fuchsia-500 mx-auto rounded-full"></div>
     </div>
 
-    <!-- Updated Bio -->
+    <!-- Bio -->
     <div class="max-w-md w-full text-center mb-12 glass-panel p-8 rounded-[2rem] shadow-2xl relative border border-white/10">
         <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-500 text-black text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest text-center">Resmi Profil</div>
         <p class="text-lg md:text-xl leading-relaxed italic text-gray-100 font-medium text-center">
@@ -106,55 +118,74 @@
     </div>
 
     <!-- Buttons -->
-    <div class="w-full max-w-sm space-y-6">
-        
-        <!-- YouTube -->
-        <a href="https://www.youtube.com/@AtlasBand07" target="_blank" class="block w-full py-5 px-8 rounded-2xl bg-gradient-to-r from-red-600 to-red-800 text-center font-bold text-xl shadow-lg hover:shadow-red-500/30 transition-all flex items-center justify-between group">
+    <div class="w-full max-w-sm space-y-6 text-center">
+        <a href="https://www.youtube.com/@AtlasBand07" target="_blank" class="block w-full py-5 px-8 rounded-2xl bg-gradient-to-r from-red-600 to-red-800 font-bold text-xl shadow-lg hover:shadow-red-500/30 transition-all flex items-center justify-between group">
             <span class="bg-white/20 p-2 rounded-lg group-hover:bg-white/30 transition-colors text-2xl">📺</span>
-            <span class="flex-1 text-center">Bizi YouTube'da Dinleyin</span>
+            <span class="flex-1">Bizi YouTube'da Dinleyin</span>
             <span class="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
         </a>
 
-        <!-- Stage Schedule - Modal Trigger -->
-        <button onclick="toggleGallery(true)" class="block w-full py-5 px-8 rounded-2xl btn-vibrant text-center font-bold text-xl text-white shadow-xl flex items-center justify-between group outline-none">
+        <button onclick="toggleGallery(true)" class="block w-full py-5 px-8 rounded-2xl btn-vibrant font-bold text-xl text-white shadow-xl flex items-center justify-between group outline-none">
             <span class="bg-black/20 p-2 rounded-lg group-hover:bg-black/30 transition-colors text-2xl">📅</span>
-            <span class="flex-1 text-center">Güncel Sahne Takvimi</span>
+            <span class="flex-1">Güncel Sahne Takvimi</span>
             <span class="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
         </button>
 
-        <!-- WhatsApp -->
-        <div class="w-full py-5 px-8 rounded-2xl bg-slate-900/80 border border-slate-800 text-center font-bold text-xl opacity-60 flex flex-col items-center gap-1 group relative overflow-hidden">
+        <div class="w-full py-5 px-8 rounded-2xl bg-slate-900/80 border border-slate-800 font-bold text-xl opacity-60 flex flex-col items-center gap-1 group relative overflow-hidden">
             <div class="flex items-center gap-4 text-gray-400">
                 <span class="text-2xl text-center">💬</span> WhatsApp Rezervasyon
             </div>
             <span class="text-[10px] text-yellow-500 uppercase tracking-[0.2em] font-bold text-center">Yakında Aktif / Booking: DM</span>
         </div>
-
     </div>
 
-    <!-- Gallery Modal -->
+    <!-- Gallery Modal (Günlere göre sıralı) -->
     <div id="gallery-modal" class="p-6">
         <div class="max-w-md mx-auto">
             <div class="flex justify-between items-center mb-8 sticky top-0 bg-black/80 py-4 backdrop-blur-md z-20">
-                <h2 class="text-2xl font-bold tracking-wider text-cyan-400 uppercase text-center">SAHNE TAKVİMİ</h2>
+                <h2 class="text-2xl font-bold tracking-wider text-cyan-400 uppercase text-center w-full">SAHNE TAKVİMİ</h2>
                 <button onclick="toggleGallery(false)" class="text-gray-400 hover:text-white text-5xl">&times;</button>
             </div>
             
-            <!-- Poster Container - 10 Slots -->
-            <div class="space-y-2" id="poster-container">
-                <img src="afis1.jpg" alt="Sahne Afişi 1" class="poster-img" onerror="hideEmptyImage(this)">
-                <img src="afis2.jpg" alt="Sahne Afişi 2" class="poster-img" onerror="hideEmptyImage(this)">
-                <img src="afis3.jpg" alt="Sahne Afişi 3" class="poster-img" onerror="hideEmptyImage(this)">
-                <img src="afis4.jpg" alt="Sahne Afişi 4" class="poster-img" onerror="hideEmptyImage(this)">
-                <img src="afis5.jpg" alt="Sahne Afişi 5" class="poster-img" onerror="hideEmptyImage(this)">
-                <img src="afis6.jpg" alt="Sahne Afişi 6" class="poster-img" onerror="hideEmptyImage(this)">
-                <img src="afis7.jpg" alt="Sahne Afişi 7" class="poster-img" onerror="hideEmptyImage(this)">
-                <img src="afis8.jpg" alt="Sahne Afişi 8" class="poster-img" onerror="hideEmptyImage(this)">
-                <img src="afis9.jpg" alt="Sahne Afişi 9" class="poster-img" onerror="hideEmptyImage(this)">
-                <img src="afis10.jpg" alt="Sahne Afişi 10" class="poster-img" onerror="hideEmptyImage(this)">
+            <div class="space-y-4" id="poster-container">
+                <!-- Pazartesi -->
+                <div class="day-container">
+                    <span class="day-label">Pazartesi</span>
+                    <img src="afispazartesi.jpg" alt="Pazartesi Sahnesi" class="poster-img" onerror="hideEmptyDay(this)">
+                </div>
+                <!-- Salı -->
+                <div class="day-container">
+                    <span class="day-label">Salı</span>
+                    <img src="afissali.jpg" alt="Salı Sahnesi" class="poster-img" onerror="hideEmptyDay(this)">
+                </div>
+                <!-- Çarşamba -->
+                <div class="day-container">
+                    <span class="day-label">Çarşamba</span>
+                    <img src="afiscarsamba.jpg" alt="Çarşamba Sahnesi" class="poster-img" onerror="hideEmptyDay(this)">
+                </div>
+                <!-- Perşembe -->
+                <div class="day-container">
+                    <span class="day-label">Perşembe</span>
+                    <img src="afispersembe.jpg" alt="Perşembe Sahnesi" class="poster-img" onerror="hideEmptyDay(this)">
+                </div>
+                <!-- Cuma -->
+                <div class="day-container">
+                    <span class="day-label">Cuma</span>
+                    <img src="afiscuma.jpg" alt="Cuma Sahnesi" class="poster-img" onerror="hideEmptyDay(this)">
+                </div>
+                <!-- Cumartesi -->
+                <div class="day-container">
+                    <span class="day-label">Cumartesi</span>
+                    <img src="afiscumartesi.jpg" alt="Cumartesi Sahnesi" class="poster-img" onerror="hideEmptyDay(this)">
+                </div>
+                <!-- Pazar -->
+                <div class="day-container">
+                    <span class="day-label">Pazar</span>
+                    <img src="afispazar.jpg" alt="Pazar Sahnesi" class="poster-img" onerror="hideEmptyDay(this)">
+                </div>
                 
                 <div id="no-posters-msg" class="hidden text-center py-20 border-2 border-dashed border-gray-800 rounded-3xl">
-                    <p class="text-gray-500 uppercase tracking-widest text-sm text-center">Yaklaşan sahneler<br>yakında burada!</p>
+                    <p class="text-gray-500 uppercase tracking-widest text-sm text-center">Yaklaşan sahneler<br>çok yakında burada!</p>
                 </div>
             </div>
 
@@ -175,8 +206,8 @@
     </footer>
 
     <script>
-        let failedImagesCount = 0;
-        const totalPossibleImages = 10;
+        let failedDaysCount = 0;
+        const totalDays = 7;
 
         function toggleGallery(show) {
             const modal = document.getElementById('gallery-modal');
@@ -190,15 +221,19 @@
             }
         }
 
-        function hideEmptyImage(img) {
-            img.style.display = 'none';
-            failedImagesCount++;
+        // Görsel yüklenemediğinde tüm günü (etiket + görsel) gizler
+        function hideEmptyDay(img) {
+            const container = img.parentElement;
+            if (container) {
+                container.style.display = 'none';
+            }
+            failedDaysCount++;
             checkEmptyState();
         }
 
         function checkEmptyState() {
             const msg = document.getElementById('no-posters-msg');
-            if (failedImagesCount >= totalPossibleImages) {
+            if (failedDaysCount >= totalDays) {
                 msg.classList.remove('hidden');
             } else {
                 msg.classList.add('hidden');
